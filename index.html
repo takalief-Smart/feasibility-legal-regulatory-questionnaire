@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استبيان المتطلبات القانونية والتراخيص - تكاليف | دراسات الجدوى المصغرة</title>
+    <!-- Bootstrap RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- SheetJS -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <!-- html2canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #1e4a3b 0%, #2d6a4e 100%);
+            min-height: 100vh;
+            color: #1e3a3a;
+            padding: 20px;
+        }
+        
+        .main-header {
+            background: linear-gradient(135deg, #0e3b2c 0%, #1b5e3f 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-radius: 0 0 50px 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-bottom: 3px solid #52b788;
+        }
+        
+        .company-badge {
+            background: rgba(82, 183, 136, 0.3);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: 600;
+            border: 1px solid #52b788;
+            color: white;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+            margin-bottom: 2rem;
+            background-color: #f8faf8;
+            border: 1px solid #e4f2e4;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #1e4a3b 0%, #2d6a4e 100%);
+            color: white;
+            border-radius: 20px 20px 0 0 !important;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            border-bottom: 2px solid #52b788;
+        }
+        
+        .btn-custom {
+            background: #52b788;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #1e4a3b;
+        }
+        
+        .btn-custom:hover {
+            background: #2d6a4e;
+            transform: scale(1.05);
+            color: white;
+            box-shadow: 0 5px 20px rgba(82, 183, 136, 0.4);
+        }
+        
+        .btn-excel {
+            background: #1e4a3b;
+            color: white;
+            border: 2px solid #52b788;
+        }
+        
+        .btn-excel:hover {
+            background: #2d6a4e;
+            color: white;
+        }
+        
+        .btn-pdf {
+            background: #4a6b5a;
+            color: white;
+            border: 2px solid #52b788;
+        }
+        
+        .btn-pdf:hover {
+            background: #1e4a3b;
+            color: white;
+        }
+        
+        .form-label {
+            color: #2d6a4e;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid #e4f2e4;
+            border-radius: 10px;
+            padding: 0.75rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #52b788;
+            box-shadow: 0 0 0 0.2rem rgba(82, 183, 136, 0.25);
+        }
+        
+        .data-entry-section {
+            background: #f0f7f0;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 3px solid #52b788;
+        }
+        
+        .client-info-card {
+            background: linear-gradient(135deg, #f8faf8 0%, #ffffff 100%);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 2px solid #52b788;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .client-info-title {
+            color: #1e4a3b;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .client-info-title i {
+            color: #52b788;
+            margin-left: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .currency-badge {
+            background: #52b788;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .info-text {
+            color: #6c757d;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+        
+        .required-field::after {
+            content: "*";
+            color: #dc3545;
+            margin-right: 4px;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #0e3b2c 0%, #1b5e3f 100%);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+            border-radius: 50px 50px 0 0;
+            border-top: 3px solid #52b788;
+        }
+        
+        .footer-links {
+            color: #e4f2e4;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links:hover {
+            color: #52b788;
+            padding-right: 5px;
+        }
+        
+        .contact-item {
+            margin-bottom: 10px;
+            color: #e4f2e4;
+        }
+        
+        .contact-item i {
+            color: #52b788;
+            margin-left: 10px;
+            width: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(82, 183, 136, 0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 5px;
+            color: #52b788;
+            transition: all 0.3s ease;
+            border: 1px solid #52b788;
+        }
+        
+        .social-icon:hover {
+            background: #52b788;
+            color: #0e3b2c;
+            transform: translateY(-3px);
+        }
+        
+        .service-badge {
+            background: #52b788;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .nav-tabs-custom {
+            border-bottom: 3px solid #52b788;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #1e4a3b 0%, #2d6a4e 100%);
+            border-radius: 50px;
+            padding: 0.5rem;
+        }
+        
+        .nav-tabs-custom .nav-link {
+            color: white !important;
+            font-weight: 600;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tabs-custom .nav-link i {
+            color: white;
+        }
+        
+        .nav-tabs-custom .nav-link.active {
+            color: #1e4a3b !important;
+            background: #52b788;
+            border: 2px solid white;
+        }
+        
+        .nav-tabs-custom .nav-link.active i {
+            color: #1e4a3b;
+        }
+        
+        .preview-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 2px solid #52b788;
+            margin-bottom: 1.5rem;
+        }
+        
+        .preview-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed #e4f2e4;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .preview-label {
+            font-weight: 600;
+            color: #1e4a3b;
+            width: 45%;
+        }
+        
+        .preview-value {
+            color: #2d6a4e;
+            width: 55%;
+            text-align: left;
+        }
+        
+        .license-item {
+            background: #f8faf8;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #e4f2e4;
+        }
+        
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+            font-size: 0.85rem;
+        }
+        
+        .status-obtained {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #28a745;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffc107;
+        }
+        
+        .status-not-started {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #dc3545;
+        }
+        
+        /* PDF Export Container */
+        #pdf-export-container {
+            position: fixed;
+            top: -99999px;
+            left: -99999px;
+            width: 1200px;
+            background: white;
+            z-index: 9999;
+            padding: 40px;
+            opacity: 0;
+            pointer-events: none;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .pdf-wrapper {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            direction: rtl;
+        }
+        
+        .pdf-cover {
+            background: linear-gradient(135deg, #0e3b2c 0%, #1b5e3f 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 30px;
+            margin-bottom: 40px;
+            border: 4px solid #52b788;
+            text-align: center;
+        }
+        
+        .pdf-section-title {
+            color: #1e4a3b;
+            font-size: 24px;
+            font-weight: 800;
+            margin: 40px 0 25px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #52b788;
+        }
+        
+        .pdf-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 14px;
+            border: 2px solid #52b788;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .pdf-table th {
+            background: #1e4a3b;
+            color: white;
+            padding: 15px;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .pdf-table td {
+            padding: 12px 15px;
+            border: 1px solid #e4f2e4;
+            text-align: center;
+        }
+        
+        .pdf-footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, #0e3b2c 0%, #1b5e3f 100%);
+            color: white;
+            border-radius: 20px;
+            border: 3px solid #52b788;
+        }
+        
+        .form-check-input:checked {
+            background-color: #52b788;
+            border-color: #52b788;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="main-header text-center no-print">
+        <div class="container">
+            <span class="company-badge mb-3">تكاليف | حلول أعمال ذكية</span>
+            <h1 class="display-4 fw-bold mt-3" style="color: white;">
+                <i class="fas fa-gavel me-3"></i>
+                استبيان المتطلبات القانونية والتراخيص
+            </h1>
+            <p class="lead" style="color: white;">خدمة دراسات الجدوى المصغرة - تحديد المتطلبات القانونية والتراخيص اللازمة للمشروع</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Tabs -->
+        <ul class="nav nav-tabs-custom nav-fill" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="data-entry-tab" data-bs-toggle="tab" data-bs-target="#dataEntry" type="button" role="tab">
+                    <i class="fas fa-edit me-2"></i>
+                    استبيان المعلومات
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="preview-tab" data-bs-toggle="tab" data-bs-target="#preview" type="button" role="tab">
+                    <i class="fas fa-eye me-2"></i>
+                    معاينة التقرير
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- Tab 1: Data Entry -->
+            <div class="tab-pane fade show active" id="dataEntry" role="tabpanel">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-database me-2"></i>
+                        استبيان المتطلبات القانونية والتراخيص - البيانات الأساسية
+                    </div>
+                    <div class="card-body">
+                        <!-- رأس الاستبيان مع العملة -->
+                        <div class="client-info-card">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="client-info-title">
+                                        <i class="fas fa-building"></i>
+                                        بيانات العميل
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label required-field">اسم العميل / الشركة</label>
+                                        <input type="text" class="form-control" id="clientName" placeholder="أدخل اسم العميل أو الشركة">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">اسم جهة الاتصال</label>
+                                        <input type="text" class="form-control" id="contactPerson" placeholder="أدخل اسم المسؤول عن المشروع">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="client-info-title">
+                                        <i class="fas fa-address-card"></i>
+                                        بيانات التواصل
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label required-field">رقم الهاتف</label>
+                                        <input type="tel" class="form-control" id="clientPhone" placeholder="أدخل رقم الهاتف">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label required-field">البريد الإلكتروني</label>
+                                        <input type="email" class="form-control" id="clientEmail" placeholder="example@company.com">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">العملة المستخدمة في التكاليف</label>
+                                        <select class="form-select" id="currencySelect">
+                                            <option value="EGP" selected>🇪🇬 جنيه مصري (EGP)</option>
+                                            <option value="SAR">🇸🇦 ريال سعودي (SAR)</option>
+                                            <option value="AED">🇦🇪 درهم إماراتي (AED)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">تاريخ التعبئة</label>
+                                        <input type="date" class="form-control" id="submissionDate" value="2026-03-22">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="currency-badge mt-4" id="currencyDisplay">
+                                        <i class="fas fa-money-bill-wave me-2"></i>العملة: جنيه مصري
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- القسم 1: معلومات المشروع الأساسية -->
+                        <div class="data-entry-section">
+                            <h4 class="mb-4" style="color: #1e4a3b;">
+                                <i class="fas fa-info-circle me-2"></i>
+                                القسم الأول: معلومات المشروع الأساسية
+                            </h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label required-field">اسم المشروع</label>
+                                        <input type="text" class="form-control" id="projectName" placeholder="أدخل اسم المشروع">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label required-field">نشاط المشروع الرئيسي</label>
+                                        <select class="form-select" id="activityType">
+                                            <option value="">اختر النشاط الرئيسي</option>
+                                            <option value="commercial">تجاري</option>
+                                            <option value="industrial">صناعي</option>
+                                            <option value="service">خدمي</option>
+                                            <option value="agricultural">زراعي</option>
+                                            <option value="tourism">سياحي</option>
+                                            <option value="technology">تكنولوجي</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">الموقع الجغرافي للمشروع</label>
+                                        <input type="text" class="form-control" id="projectLocation" placeholder="المدينة - المنطقة">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">الجهة المختصة بالتراخيص</label>
+                                        <input type="text" class="form-control" id="licensingAuthority" placeholder="الجهة الحكومية المسؤولة عن التراخيص">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- القسم 2: الشكل القانوني والتسجيل -->
+                        <div class="data-entry-section">
+                            <h4 class="mb-4" style="color: #1e4a3b;">
+                                <i class="fas fa-building-user me-2"></i>
+                                القسم الثاني: الشكل القانوني والتسجيل
+                            </h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label required-field">الشكل القانوني للمشروع</label>
+                                        <select class="form-select" id="legalForm">
+                                            <option value="">اختر الشكل القانوني</option>
+                                            <option value="sole">مؤسسة فردية</option>
+                                            <option value="partnership">شركة تضامن</option>
+                                            <option value="llc">شركة ذات مسؤولية محدودة</option>
+                                            <option value="jsc">شركة مساهمة</option>
+                                            <option value="branch">فرع شركة أجنبية</option>
+                                            <option value="ngo">منظمة غير ربحية</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">هل تم تسجيل السجل التجاري؟</label>
+                                        <select class="form-select" id="commercialRegisterStatus">
+                                            <option value="">اختر الحالة</option>
+                                            <option value="registered">تم التسجيل</option>
+                                            <option value="inProgress">قيد الإجراء</option>
+                                            <option value="notStarted">لم يبدأ</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">رقم السجل التجاري (إن وجد)</label>
+                                        <input type="text" class="form-control" id="commercialRegisterNo" placeholder="أدخل رقم السجل التجاري">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">الرقم الضريبي (إن وجد)</label>
+                                        <input type="text" class="form-control" id="taxNumber" placeholder="أدخل الرقم الضريبي">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">رقم السجل الصناعي (إن وجد)</label>
+                                        <input type="text" class="form-control" id="industrialRegisterNo" placeholder="أدخل رقم السجل الصناعي">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">رقم التأمينات الاجتماعية (إن وجد)</label>
+                                        <input type="text" class="form-control" id="socialInsuranceNo" placeholder="أدخل رقم التأمينات">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- القسم 3: التراخيص المطلوبة -->
+                        <div class="data-entry-section">
+                            <h4 class="mb-4" style="color: #1e4a3b;">
+                                <i class="fas fa-file-certificate me-2"></i>
+                                القسم الثالث: التراخيص المطلوبة
+                            </h4>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">التراخيص المطلوبة للمشروع (أضف ترخيص)</label>
+                                        <div id="licensesContainer">
+                                            <div class="license-item" id="license-1">
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        <input type="text" class="form-control" placeholder="اسم الترخيص" id="licenseName1">
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <select class="form-select" id="licenseStatus1">
+                                                            <option value="">حالة الترخيص</option>
+                                                            <option value="obtained">تم الحصول عليه</option>
+                                                            <option value="pending">قيد الإجراء</option>
+                                                            <option value="notStarted">لم يبدأ</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="input-group">
+                                                            <input type="text" class="form-control" placeholder="التكلفة المتوقعة" id="licenseCost1">
+                                                            <span class="input-group-text bg-light currency-symbol">جنيه</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <button class="btn btn-danger btn-sm" onclick="removeLicense(1)" style="display:none;" id="removeLicense1">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-2">
+                                                    <div class="col-md-12">
+                                                        <input type="text" class="form-control" placeholder="الجهة المصدرة / ملاحظات" id="licenseIssuer1">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-custom btn-sm mt-2" onclick="addLicense()">
+                                            <i class="fas fa-plus-circle me-1"></i> إضافة ترخيص
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- القسم 4: المتطلبات القانونية الأخرى -->
+                        <div class="data-entry-section">
+                            <h4 class="mb-4" style="color: #1e4a3b;">
+                                <i class="fas fa-scale-balanced me-2"></i>
+                                القسم الرابع: المتطلبات القانونية الأخرى
+                            </h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">هل هناك عقود تأسيس أو شراكة؟</label>
+                                        <select class="form-select" id="hasContracts">
+                                            <option value="">اختر</option>
+                                            <option value="yes">نعم</option>
+                                            <option value="no">لا</option>
+                                            <option value="inProgress">قيد الإعداد</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">هل هناك عقود إيجار للموقع؟</label>
+                                        <select class="form-select" id="hasLeaseContracts">
+                                            <option value="">اختر</option>
+                                            <option value="yes">نعم</option>
+                                            <option value="no">لا</option>
+                                            <option value="inProgress">قيد الإعداد</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">تفاصيل العقود القائمة</label>
+                                        <textarea class="form-control" id="contractsDetails" rows="3" placeholder="اذكر تفاصيل العقود القائمة (إن وجدت)"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">هل هناك علامات تجارية مسجلة؟</label>
+                                        <select class="form-select" id="hasTrademarks">
+                                            <option value="">اختر</option>
+                                            <option value="yes">نعم</option>
+                                            <option value="no">لا</option>
+                                            <option value="inProgress">قيد التسجيل</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">هل هناك براءات اختراع أو ملكية فكرية؟</label>
+                                        <select class="form-select" id="hasPatents">
+                                            <option value="">اختر</option>
+                                            <option value="yes">نعم</option>
+                                            <option value="no">لا</option>
+                                            <option value="inProgress">قيد التسجيل</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">تفاصيل الملكية الفكرية</label>
+                                        <textarea class="form-control" id="ipDetails" rows="2" placeholder="اذكر تفاصيل العلامات التجارية أو براءات الاختراع"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- القسم 5: الاشتراطات البيئية والصحية -->
+                        <div class="data-entry-section">
+                            <h4 class="mb-4" style="color: #1e4a3b;">
+                                <i class="fas fa-leaf me-2"></i>
+                                القسم الخامس: الاشتراطات البيئية والصحية
+                            </h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">هل هناك تراخيص بيئية مطلوبة؟</label>
+                                        <select class="form-select" id="environmentalPermits">
+                                            <option value="">اختر</option>
+                                            <option value="required">مطلوبة</option>
+                                            <option value="notRequired">غير مطلوبة</option>
+                                            <option value="obtained">تم الحصول عليها</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">هل هناك تراخيص صحية مطلوبة؟</label>
+                                        <select class="form-select" id="healthPermits">
+                                            <option value="">اختر</option>
+                                            <option value="required">مطلوبة</option>
+                                            <option value="notRequired">غير مطلوبة</option>
+                                            <option value="obtained">تم الحصول عليها</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">تفاصيل الاشتراطات البيئية والصحية</label>
+                                        <textarea class="form-control" id="environmentalDetails" rows="2" placeholder="اذكر المتطلبات البيئية والصحية المحددة للمشروع"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">دراسة تقييم الأثر البيئي</label>
+                                        <select class="form-select" id="eiaStatus">
+                                            <option value="">اختر حالة دراسة الأثر البيئي</option>
+                                            <option value="notRequired">غير مطلوبة</option>
+                                            <option value="required">مطلوبة ولم تبدأ</option>
+                                            <option value="inProgress">قيد الإعداد</option>
+                                            <option value="completed">تم إعدادها</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- القسم 6: المتطلبات البلدية والتنظيمية -->
+                        <div class="data-entry-section">
+                            <h4 class="mb-4" style="color: #1e4a3b;">
+                                <i class="fas fa-city me-2"></i>
+                                القسم السادس: المتطلبات البلدية والتنظيمية
+                            </h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">رخصة البناء / التشغيل</label>
+                                        <select class="form-select" id="buildingPermit">
+                                            <option value="">اختر حالة رخصة البناء</option>
+                                            <option value="obtained">تم الحصول عليها</option>
+                                            <option value="pending">قيد الإجراء</option>
+                                            <option value="notStarted">لم تبدأ</option>
+                                            <option value="notRequired">غير مطلوبة</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">رخصة الإشغال / التشغيل</label>
+                                        <select class="form-select" id="operationPermit">
+                                            <option value="">اختر حالة رخصة التشغيل</option>
+                                            <option value="obtained">تم الحصول عليها</option>
+                                            <option value="pending">قيد الإجراء</option>
+                                            <option value="notStarted">لم تبدأ</option>
+                                            <option value="notRequired">غير مطلوبة</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">الاشتراطات البلدية الأخرى</label>
+                                        <textarea class="form-control" id="municipalRequirements" rows="2" placeholder="اذكر الاشتراطات البلدية المطلوبة (إعلانات، واجهات محلات، مواقف...)"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">التصاريح الأمنية والدفاع المدني</label>
+                                        <textarea class="form-control" id="securityPermits" rows="2" placeholder="اذكر متطلبات الدفاع المدني والتصاريح الأمنية"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- القسم 7: الإجراءات القانونية المستقبلية -->
+                        <div class="data-entry-section">
+                            <h4 class="mb-4" style="color: #1e4a3b;">
+                                <i class="fas fa-chart-line me-2"></i>
+                                القسم السابع: الإجراءات القانونية المستقبلية
+                            </h4>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">الإجراءات القانونية المتوقعة خلال مرحلة التشغيل</label>
+                                        <textarea class="form-control" id="futureLegalActions" rows="3" placeholder="تجديد التراخيص، متطلبات سنوية، تقارير دورية..."></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">التكاليف القانونية السنوية المتوقعة</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" id="annualLegalCosts" placeholder="التكاليف السنوية للتراخيص والتجديدات">
+                                            <span class="input-group-text bg-light currency-symbol">جنيه</span>
+                                        </div>
+                                        <div class="info-text">تقدير التكاليف السنوية للحفاظ على التراخيص والالتزامات القانونية</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">ملاحظات قانونية إضافية</label>
+                                        <textarea class="form-control" id="legalNotes" rows="2" placeholder="أي معلومات قانونية إضافية"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- أزرار الإجراء -->
+                        <div class="text-center mt-4">
+                            <button class="btn btn-custom btn-lg" onclick="refreshPreview()">
+                                <i class="fas fa-sync-alt me-2"></i>
+                                تحديث المعاينة
+                            </button>
+                            <button class="btn btn-custom btn-lg mx-2" onclick="resetForm()">
+                                <i class="fas fa-undo me-2"></i>
+                                إعادة تعيين
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Preview -->
+            <div class="tab-pane fade" id="preview" role="tabpanel">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-file-alt me-2"></i>
+                        معاينة تقرير المتطلبات القانونية والتراخيص
+                    </div>
+                    <div class="card-body" id="previewContent">
+                        <!-- سيتم تعبئتها ديناميكياً -->
+                    </div>
+                </div>
+
+                <!-- أزرار التصدير -->
+                <div class="text-center mb-4 no-print">
+                    <button class="btn btn-excel btn-lg mx-2" onclick="exportToExcel()">
+                        <i class="fas fa-file-excel me-2"></i>
+                        تصدير (Excel)
+                    </button>
+                    <button class="btn btn-pdf btn-lg mx-2" onclick="exportToPDF(event)">
+                        <i class="fas fa-file-pdf me-2"></i>
+                        تصدير التقرير (PDF)
+                    </button>
+                    <button class="btn btn-custom btn-lg mx-2" onclick="window.print()">
+                        <i class="fas fa-print me-2"></i>
+                        طباعة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer no-print">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 style="color: #52b788; margin-bottom: 20px;">
+                        تكاليف - حلول أعمال ذكية
+                    </h5>
+                    <p style="color: #e4f2e4; line-height: 1.8;">
+                        نقدم استبيانات متخصصة لتحديد المتطلبات القانونية والتراخيص اللازمة للمشاريع الاستثمارية.
+                    </p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 style="color: #52b788; margin-bottom: 20px;">
+                        <i class="fas fa-address-card me-2"></i>
+                        معلومات الاتصال
+                    </h5>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        القاهرة - مصر
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <a href="tel:+201044391177" class="footer-links">+20 104 439 1177</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:info@takalief.com" class="footer-links">info@takalief.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-globe"></i>
+                        <a href="https://www.takalief.com" class="footer-links" target="_blank">www.takalief.com</a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 style="color: #52b788; margin-bottom: 20px;">
+                        <i class="fas fa-share-alt me-2"></i>
+                        تابعنا على
+                    </h5>
+                    <div class="text-center">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="row mt-3">
+                <div class="col-md-6 text-md-start text-center">
+                    <p class="mb-0" style="color: #e4f2e4;">
+                        <i class="fas fa-copyright me-2" style="color: #52b788;"></i>
+                        2026 تكاليف - حلول أعمال ذكية. جميع الحقوق محفوظة
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end text-center">
+                    <a href="#" class="footer-links me-3">سياسة الخصوصية</a>
+                    <a href="#" class="footer-links me-3">شروط الاستخدام</a>
+                    <a href="#" class="footer-links">الدعم الفني</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PDF Export Container -->
+    <div id="pdf-export-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        let selectedCurrency = 'EGP';
+        let licenseCount = 1;
+        
+        const currencySymbols = {
+            'EGP': 'جنيه',
+            'SAR': 'ريال',
+            'AED': 'درهم'
+        };
+        
+        const currencyNames = {
+            'EGP': 'جنيه مصري',
+            'SAR': 'ريال سعودي',
+            'AED': 'درهم إماراتي'
+        };
+        
+        // تحديث العملة
+        document.getElementById('currencySelect').addEventListener('change', function() {
+            selectedCurrency = this.value;
+            document.getElementById('currencyDisplay').innerHTML = `<i class="fas fa-money-bill-wave me-2"></i>العملة: ${currencyNames[selectedCurrency]}`;
+            updateCurrencySymbols();
+        });
+        
+        function updateCurrencySymbols() {
+            const symbol = currencySymbols[selectedCurrency];
+            document.querySelectorAll('.currency-symbol').forEach(el => {
+                el.textContent = symbol;
+            });
+        }
+        
+        // إضافة ترخيص جديد
+        function addLicense() {
+            licenseCount++;
+            const container = document.getElementById('licensesContainer');
+            const newLicense = document.createElement('div');
+            newLicense.className = 'license-item';
+            newLicense.id = `license-${licenseCount}`;
+            newLicense.innerHTML = `
+                <div class="row">
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" placeholder="اسم الترخيص" id="licenseName${licenseCount}">
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="licenseStatus${licenseCount}">
+                            <option value="">حالة الترخيص</option>
+                            <option value="obtained">تم الحصول عليه</option>
+                            <option value="pending">قيد الإجراء</option>
+                            <option value="notStarted">لم يبدأ</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="التكلفة المتوقعة" id="licenseCost${licenseCount}">
+                            <span class="input-group-text bg-light currency-symbol">${currencySymbols[selectedCurrency]}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-danger btn-sm" onclick="removeLicense(${licenseCount})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-12">
+                        <input type="text" class="form-control" placeholder="الجهة المصدرة / ملاحظات" id="licenseIssuer${licenseCount}">
+                    </div>
+                </div>
+            `;
+            container.appendChild(newLicense);
+        }
+        
+        function removeLicense(id) {
+            const element = document.getElementById(`license-${id}`);
+            if (element) {
+                element.remove();
+            }
+        }
+        
+        function getFieldValue(id, defaultValue = '—') {
+            const element = document.getElementById(id);
+            return element && element.value.trim() !== '' ? element.value.trim() : defaultValue;
+        }
+        
+        function getSelectText(id, defaultValue = '—') {
+            const select = document.getElementById(id);
+            const selectedOption = select.options[select.selectedIndex];
+            return selectedOption && selectedOption.value !== '' ? selectedOption.text : defaultValue;
+        }
+        
+        function getLicenseStatusClass(status) {
+            if (status === 'obtained') return 'status-obtained';
+            if (status === 'pending') return 'status-pending';
+            return 'status-not-started';
+        }
+        
+        function getLicenseStatusText(status) {
+            if (status === 'obtained') return 'تم الحصول عليه';
+            if (status === 'pending') return 'قيد الإجراء';
+            return 'لم يبدأ';
+        }
+        
+        function getLicensesList() {
+            let html = '';
+            for (let i = 1; i <= licenseCount; i++) {
+                const nameElem = document.getElementById(`licenseName${i}`);
+                const statusElem = document.getElementById(`licenseStatus${i}`);
+                const costElem = document.getElementById(`licenseCost${i}`);
+                const issuerElem = document.getElementById(`licenseIssuer${i}`);
+                
+                if (nameElem && nameElem.value.trim() !== '') {
+                    const status = statusElem ? statusElem.value : '';
+                    const statusClass = getLicenseStatusClass(status);
+                    const statusText = getLicenseStatusText(status);
+                    html += `
+                        <div class="preview-item">
+                            <span class="preview-label">${nameElem.value}</span>
+                            <span class="preview-value">
+                                الحالة: <span class="${statusClass}" style="display: inline-block; padding: 2px 10px;">${statusText}</span><br>
+                                التكلفة: ${costElem ? costElem.value : '—'} ${currencySymbols[selectedCurrency]}<br>
+                                الجهة: ${issuerElem ? issuerElem.value : '—'}
+                            </span>
+                        </div>
+                    `;
+                }
+            }
+            return html || '<div class="preview-item"><span class="preview-label">التراخيص المطلوبة</span><span class="preview-value">—</span></div>';
+        }
+        
+        // تحديث المعاينة
+        function refreshPreview() {
+            const previewHtml = `
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b; margin-bottom: 1.5rem;">
+                        <i class="fas fa-building me-2"></i>
+                        بيانات العميل والمشروع
+                    </h4>
+                    <div class="preview-item">
+                        <span class="preview-label">اسم العميل</span>
+                        <span class="preview-value">${getFieldValue('clientName')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">جهة الاتصال</span>
+                        <span class="preview-value">${getFieldValue('contactPerson')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">رقم الهاتف</span>
+                        <span class="preview-value">${getFieldValue('clientPhone')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">البريد الإلكتروني</span>
+                        <span class="preview-value">${getFieldValue('clientEmail')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">العملة المستخدمة</span>
+                        <span class="preview-value">${currencyNames[selectedCurrency]}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">اسم المشروع</span>
+                        <span class="preview-value">${getFieldValue('projectName')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">نشاط المشروع</span>
+                        <span class="preview-value">${getSelectText('activityType')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">الموقع الجغرافي</span>
+                        <span class="preview-value">${getFieldValue('projectLocation')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">الجهة المختصة بالتراخيص</span>
+                        <span class="preview-value">${getFieldValue('licensingAuthority')}</span>
+                    </div>
+                </div>
+                
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b; margin-bottom: 1.5rem;">
+                        <i class="fas fa-building-user me-2"></i>
+                        الشكل القانوني والتسجيل
+                    </h4>
+                    <div class="preview-item">
+                        <span class="preview-label">الشكل القانوني</span>
+                        <span class="preview-value">${getSelectText('legalForm')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">حالة السجل التجاري</span>
+                        <span class="preview-value">${getSelectText('commercialRegisterStatus')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">رقم السجل التجاري</span>
+                        <span class="preview-value">${getFieldValue('commercialRegisterNo')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">الرقم الضريبي</span>
+                        <span class="preview-value">${getFieldValue('taxNumber')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">رقم السجل الصناعي</span>
+                        <span class="preview-value">${getFieldValue('industrialRegisterNo')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">رقم التأمينات الاجتماعية</span>
+                        <span class="preview-value">${getFieldValue('socialInsuranceNo')}</span>
+                    </div>
+                </div>
+                
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b; margin-bottom: 1.5rem;">
+                        <i class="fas fa-file-certificate me-2"></i>
+                        التراخيص المطلوبة
+                    </h4>
+                    ${getLicensesList()}
+                </div>
+                
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b; margin-bottom: 1.5rem;">
+                        <i class="fas fa-scale-balanced me-2"></i>
+                        المتطلبات القانونية الأخرى
+                    </h4>
+                    <div class="preview-item">
+                        <span class="preview-label">عقود التأسيس/الشراكة</span>
+                        <span class="preview-value">${getSelectText('hasContracts')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">عقود الإيجار</span>
+                        <span class="preview-value">${getSelectText('hasLeaseContracts')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">تفاصيل العقود</span>
+                        <span class="preview-value">${getFieldValue('contractsDetails')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">علامات تجارية</span>
+                        <span class="preview-value">${getSelectText('hasTrademarks')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">براءات اختراع</span>
+                        <span class="preview-value">${getSelectText('hasPatents')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">تفاصيل الملكية الفكرية</span>
+                        <span class="preview-value">${getFieldValue('ipDetails')}</span>
+                    </div>
+                </div>
+                
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b; margin-bottom: 1.5rem;">
+                        <i class="fas fa-leaf me-2"></i>
+                        الاشتراطات البيئية والصحية
+                    </h4>
+                    <div class="preview-item">
+                        <span class="preview-label">التراخيص البيئية</span>
+                        <span class="preview-value">${getSelectText('environmentalPermits')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">التراخيص الصحية</span>
+                        <span class="preview-value">${getSelectText('healthPermits')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">تفاصيل الاشتراطات</span>
+                        <span class="preview-value">${getFieldValue('environmentalDetails')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">دراسة الأثر البيئي</span>
+                        <span class="preview-value">${getSelectText('eiaStatus')}</span>
+                    </div>
+                </div>
+                
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b; margin-bottom: 1.5rem;">
+                        <i class="fas fa-city me-2"></i>
+                        المتطلبات البلدية والتنظيمية
+                    </h4>
+                    <div class="preview-item">
+                        <span class="preview-label">رخصة البناء</span>
+                        <span class="preview-value">${getSelectText('buildingPermit')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">رخصة التشغيل</span>
+                        <span class="preview-value">${getSelectText('operationPermit')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">الاشتراطات البلدية</span>
+                        <span class="preview-value">${getFieldValue('municipalRequirements')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">التصاريح الأمنية</span>
+                        <span class="preview-value">${getFieldValue('securityPermits')}</span>
+                    </div>
+                </div>
+                
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b; margin-bottom: 1.5rem;">
+                        <i class="fas fa-chart-line me-2"></i>
+                        الإجراءات القانونية المستقبلية
+                    </h4>
+                    <div class="preview-item">
+                        <span class="preview-label">الإجراءات المستقبلية</span>
+                        <span class="preview-value">${getFieldValue('futureLegalActions')}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">التكاليف القانونية السنوية</span>
+                        <span class="preview-value">${getFieldValue('annualLegalCosts')} ${currencySymbols[selectedCurrency]}</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">ملاحظات قانونية إضافية</span>
+                        <span class="preview-value">${getFieldValue('legalNotes')}</span>
+                    </div>
+                </div>
+                
+                <div class="preview-card text-center">
+                    <hr>
+                    <p style="color: #1e4a3b; font-weight: 600;">
+                        <i class="fas fa-check-circle me-2"></i>
+                        تم تعبئة استبيان المتطلبات القانونية والتراخيص بنجاح
+                    </p>
+                    <p class="text-muted small">تاريخ الإصدار: ${new Date().toLocaleDateString('ar-EG')}</p>
+                </div>
+            `;
+            
+            document.getElementById('previewContent').innerHTML = previewHtml;
+        }
+        
+        // إعادة تعيين النموذج
+        function resetForm() {
+            if (confirm('هل أنت متأكد من إعادة تعيين جميع البيانات؟')) {
+                const inputs = document.querySelectorAll('#dataEntry input, #dataEntry select, #dataEntry textarea');
+                inputs.forEach(input => {
+                    if (input.type !== 'button' && input.id !== 'currencySelect' && !input.id.startsWith('license')) {
+                        if (input.type === 'date') {
+                            input.value = '2026-03-22';
+                        } else if (input.tagName === 'SELECT') {
+                            input.selectedIndex = 0;
+                        } else {
+                            input.value = '';
+                        }
+                    }
+                });
+                
+                // إعادة تعيين التراخيص
+                const licensesContainer = document.getElementById('licensesContainer');
+                licensesContainer.innerHTML = `
+                    <div class="license-item" id="license-1">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" placeholder="اسم الترخيص" id="licenseName1">
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="licenseStatus1">
+                                    <option value="">حالة الترخيص</option>
+                                    <option value="obtained">تم الحصول عليه</option>
+                                    <option value="pending">قيد الإجراء</option>
+                                    <option value="notStarted">لم يبدأ</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="التكلفة المتوقعة" id="licenseCost1">
+                                    <span class="input-group-text bg-light currency-symbol">${currencySymbols[selectedCurrency]}</span>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-danger btn-sm" onclick="removeLicense(1)" style="display:none;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-md-12">
+                                <input type="text" class="form-control" placeholder="الجهة المصدرة / ملاحظات" id="licenseIssuer1">
+                            </div>
+                        </div>
+                    </div>
+                `;
+                licenseCount = 1;
+                
+                document.getElementById('currencySelect').value = 'EGP';
+                selectedCurrency = 'EGP';
+                updateCurrencySymbols();
+                refreshPreview();
+                alert('تم إعادة تعيين جميع البيانات بنجاح');
+            }
+        }
+        
+        // تصدير Excel
+        function exportToExcel() {
+            const clientName = getFieldValue('clientName', 'عميل');
+            const projectName = getFieldValue('projectName', 'مشروع');
+            
+            // جمع بيانات التراخيص
+            let licensesText = '';
+            for (let i = 1; i <= licenseCount; i++) {
+                const nameElem = document.getElementById(`licenseName${i}`);
+                if (nameElem && nameElem.value.trim() !== '') {
+                    const status = getSelectText(`licenseStatus${i}`, '—');
+                    const cost = getFieldValue(`licenseCost${i}`, '—');
+                    const issuer = getFieldValue(`licenseIssuer${i}`, '—');
+                    licensesText += `${nameElem.value} - الحالة: ${status}, التكلفة: ${cost} ${currencySymbols[selectedCurrency]}, الجهة: ${issuer}\n`;
+                }
+            }
+            
+            const excelData = [
+                ['استبيان المتطلبات القانونية والتراخيص - تكاليف'],
+                ['تاريخ التقرير', new Date().toLocaleDateString('ar-EG')],
+                ['اسم العميل', clientName],
+                ['اسم المشروع', projectName],
+                ['العملة', currencyNames[selectedCurrency]],
+                [],
+                ['1. معلومات المشروع'],
+                ['اسم المشروع', getFieldValue('projectName')],
+                ['نشاط المشروع', getSelectText('activityType')],
+                ['الموقع الجغرافي', getFieldValue('projectLocation')],
+                ['الجهة المختصة بالتراخيص', getFieldValue('licensingAuthority')],
+                [],
+                ['2. الشكل القانوني والتسجيل'],
+                ['الشكل القانوني', getSelectText('legalForm')],
+                ['حالة السجل التجاري', getSelectText('commercialRegisterStatus')],
+                ['رقم السجل التجاري', getFieldValue('commercialRegisterNo')],
+                ['الرقم الضريبي', getFieldValue('taxNumber')],
+                ['رقم السجل الصناعي', getFieldValue('industrialRegisterNo')],
+                ['رقم التأمينات الاجتماعية', getFieldValue('socialInsuranceNo')],
+                [],
+                ['3. التراخيص المطلوبة'],
+                ['قائمة التراخيص', licensesText],
+                [],
+                ['4. المتطلبات القانونية الأخرى'],
+                ['عقود التأسيس/الشراكة', getSelectText('hasContracts')],
+                ['عقود الإيجار', getSelectText('hasLeaseContracts')],
+                ['تفاصيل العقود', getFieldValue('contractsDetails')],
+                ['علامات تجارية', getSelectText('hasTrademarks')],
+                ['براءات اختراع', getSelectText('hasPatents')],
+                ['تفاصيل الملكية الفكرية', getFieldValue('ipDetails')],
+                [],
+                ['5. الاشتراطات البيئية والصحية'],
+                ['التراخيص البيئية', getSelectText('environmentalPermits')],
+                ['التراخيص الصحية', getSelectText('healthPermits')],
+                ['تفاصيل الاشتراطات', getFieldValue('environmentalDetails')],
+                ['دراسة الأثر البيئي', getSelectText('eiaStatus')],
+                [],
+                ['6. المتطلبات البلدية والتنظيمية'],
+                ['رخصة البناء', getSelectText('buildingPermit')],
+                ['رخصة التشغيل', getSelectText('operationPermit')],
+                ['الاشتراطات البلدية', getFieldValue('municipalRequirements')],
+                ['التصاريح الأمنية', getFieldValue('securityPermits')],
+                [],
+                ['7. الإجراءات القانونية المستقبلية'],
+                ['الإجراءات المستقبلية', getFieldValue('futureLegalActions')],
+                ['التكاليف القانونية السنوية', getFieldValue('annualLegalCosts') + ' ' + currencySymbols[selectedCurrency]],
+                ['ملاحظات قانونية إضافية', getFieldValue('legalNotes')],
+                [],
+                ['توقيع العميل', '_________________________'],
+                ['تاريخ التسليم', new Date().toLocaleDateString('ar-EG')],
+                [],
+                ['للتواصل: info@takalief.com | +20 104 439 1177'],
+                ['www.takalief.com']
+            ];
+            
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.aoa_to_sheet(excelData);
+            ws['!cols'] = [{ wch: 35 }, { wch: 50 }];
+            XLSX.utils.book_append_sheet(wb, ws, 'المتطلبات القانونية');
+            XLSX.writeFile(wb, `Legal_Requirements_${projectName.replace(/\s/g, '_')}_${new Date().toISOString().slice(0,10)}.xlsx`);
+            
+            alert('تم تصدير استبيان Excel بنجاح!');
+        }
+        
+        // تصدير PDF
+        async function exportToPDF(event) {
+            try {
+                const exportBtn = event.target;
+                const originalText = exportBtn.innerHTML;
+                exportBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> جاري إعداد التقرير...';
+                exportBtn.disabled = true;
+                
+                const pdfContainer = document.getElementById('pdf-export-container');
+                pdfContainer.innerHTML = '';
+                pdfContainer.style.opacity = '1';
+                pdfContainer.style.position = 'absolute';
+                pdfContainer.style.top = '0';
+                pdfContainer.style.left = '0';
+                pdfContainer.style.zIndex = '9999';
+                
+                const clientName = getFieldValue('clientName', 'غير محدد');
+                const projectName = getFieldValue('projectName', 'غير محدد');
+                
+                // جمع بيانات التراخيص
+                let licensesHtml = '';
+                for (let i = 1; i <= licenseCount; i++) {
+                    const nameElem = document.getElementById(`licenseName${i}`);
+                    if (nameElem && nameElem.value.trim() !== '') {
+                        const status = getSelectText(`licenseStatus${i}`, '—');
+                        const cost = getFieldValue(`licenseCost${i}`, '—');
+                        const issuer = getFieldValue(`licenseIssuer${i}`, '—');
+                        licensesHtml += `<tr><td>${nameElem.value}</td><td>${status}</td><td>${cost} ${currencySymbols[selectedCurrency]}</td><td>${issuer}</td></tr>`;
+                    }
+                }
+                
+                const pdfWrapper = document.createElement('div');
+                pdfWrapper.className = 'pdf-wrapper';
+                
+                // الغلاف
+                const coverPage = document.createElement('div');
+                coverPage.className = 'pdf-cover';
+                coverPage.innerHTML = `
+                    <h1>المتطلبات القانونية والتراخيص</h1>
+                    <h3>Legal Requirements & Licenses Questionnaire</h3>
+                    <div style="background: rgba(255,255,255,0.1); border-radius: 15px; padding: 20px; margin-top: 30px;">
+                        <p style="font-size: 20px;"><i class="fas fa-user me-2"></i>العميل: ${clientName}</p>
+                        <p style="font-size: 18px;"><i class="fas fa-project-diagram me-2"></i>المشروع: ${projectName}</p>
+                        <p style="font-size: 18px;"><i class="fas fa-money-bill-wave me-2"></i>العملة: ${currencyNames[selectedCurrency]}</p>
+                        <p style="font-size: 18px;"><i class="fas fa-calendar me-2"></i>تاريخ التقرير: ${new Date().toLocaleDateString('ar-EG')}</p>
+                    </div>
+                `;
+                pdfWrapper.appendChild(coverPage);
+                
+                // صفحة المعلومات الأساسية
+                const basicPage = document.createElement('div');
+                basicPage.style.pageBreakBefore = 'always';
+                basicPage.style.padding = '20px';
+                basicPage.innerHTML = `
+                    <h2 class="pdf-section-title">بيانات العميل والمشروع</h2>
+                    <table class="pdf-table">
+                        <tr><th>البيان</th><th>القيمة</th></tr>
+                        <tr><td>اسم العميل</td><td>${getFieldValue('clientName')}</td></tr>
+                        <tr><td>جهة الاتصال</td><td>${getFieldValue('contactPerson')}</td></tr>
+                        <tr><td>رقم الهاتف</td><td>${getFieldValue('clientPhone')}</td></tr>
+                        <tr><td>البريد الإلكتروني</td><td>${getFieldValue('clientEmail')}</td></tr>
+                        <tr><td>اسم المشروع</td><td>${getFieldValue('projectName')}</td></tr>
+                        <tr><td>نشاط المشروع</td><td>${getSelectText('activityType')}</td></tr>
+                        <tr><td>الموقع الجغرافي</td><td>${getFieldValue('projectLocation')}</td></tr>
+                        <tr><td>الجهة المختصة بالتراخيص</td><td>${getFieldValue('licensingAuthority')}</td></tr>
+                    </table>
+                    
+                    <h2 class="pdf-section-title">الشكل القانوني والتسجيل</h2>
+                    <table class="pdf-table">
+                        <tr><td>الشكل القانوني</td><td>${getSelectText('legalForm')}</td></tr>
+                        <tr><td>حالة السجل التجاري</td><td>${getSelectText('commercialRegisterStatus')}</td></tr>
+                        <tr><td>رقم السجل التجاري</td><td>${getFieldValue('commercialRegisterNo')}</td></tr>
+                        <tr><td>الرقم الضريبي</td><td>${getFieldValue('taxNumber')}</td></tr>
+                        <tr><td>رقم السجل الصناعي</td><td>${getFieldValue('industrialRegisterNo')}</td></tr>
+                        <tr><td>رقم التأمينات الاجتماعية</td><td>${getFieldValue('socialInsuranceNo')}</td></tr>
+                    </table>
+                `;
+                pdfWrapper.appendChild(basicPage);
+                
+                // صفحة التراخيص
+                const licensesPage = document.createElement('div');
+                licensesPage.style.pageBreakBefore = 'always';
+                licensesPage.style.padding = '20px';
+                licensesPage.innerHTML = `
+                    <h2 class="pdf-section-title">التراخيص المطلوبة</h2>
+                    <table class="pdf-table">
+                        <tr><th>اسم الترخيص</th><th>الحالة</th><th>التكلفة المتوقعة</th><th>الجهة المصدرة</th></tr>
+                        ${licensesHtml || '<tr><td colspan="4">لا توجد تراخيص مسجلة</td></tr>'}
+                    </table>
+                    
+                    <h2 class="pdf-section-title">المتطلبات القانونية الأخرى</h2>
+                    <table class="pdf-table">
+                        <tr><td>عقود التأسيس/الشراكة</td><td>${getSelectText('hasContracts')}</td></tr>
+                        <tr><td>عقود الإيجار</td><td>${getSelectText('hasLeaseContracts')}</td></tr>
+                        <tr><td>تفاصيل العقود</td><td>${getFieldValue('contractsDetails')}</td></tr>
+                        <tr><td>علامات تجارية</td><td>${getSelectText('hasTrademarks')}</td></tr>
+                        <tr><td>براءات اختراع</td><td>${getSelectText('hasPatents')}</td></tr>
+                        <tr><td>تفاصيل الملكية الفكرية</td><td>${getFieldValue('ipDetails')}</td></tr>
+                    </table>
+                `;
+                pdfWrapper.appendChild(licensesPage);
+                
+                // صفحة الاشتراطات والإجراءات
+                const regulationsPage = document.createElement('div');
+                regulationsPage.style.pageBreakBefore = 'always';
+                regulationsPage.style.padding = '20px';
+                regulationsPage.innerHTML = `
+                    <h2 class="pdf-section-title">الاشتراطات البيئية والصحية</h2>
+                    <table class="pdf-table">
+                        <tr><td style="background:#e4f2e4;"><strong>التراخيص البيئية</strong></td><td>${getSelectText('environmentalPermits')}</td> </tr>
+                        <tr><td style="background:#e4f2e4;"><strong>التراخيص الصحية</strong></td><td>${getSelectText('healthPermits')}</td> </tr>
+                        <tr><td style="background:#e4f2e4;"><strong>تفاصيل الاشتراطات</strong></td><td>${getFieldValue('environmentalDetails')}</td> </tr>
+                        <tr><td style="background:#e4f2e4;"><strong>دراسة الأثر البيئي</strong></td><td>${getSelectText('eiaStatus')}</td> </tr>
+                     </table>
+                    
+                    <h2 class="pdf-section-title">المتطلبات البلدية والتنظيمية</h2>
+                    <table class="pdf-table">
+                        <tr><td style="background:#e4f2e4;"><strong>رخصة البناء</strong></td><td>${getSelectText('buildingPermit')}</td> </tr>
+                        <tr><td style="background:#e4f2e4;"><strong>رخصة التشغيل</strong></td><td>${getSelectText('operationPermit')}</td> </tr>
+                        <tr><td style="background:#e4f2e4;"><strong>الاشتراطات البلدية</strong></td><td>${getFieldValue('municipalRequirements')}</td> </tr>
+                        <tr><td style="background:#e4f2e4;"><strong>التصاريح الأمنية</strong></td><td>${getFieldValue('securityPermits')}</td> </tr>
+                     </table>
+                    
+                    <h2 class="pdf-section-title">الإجراءات القانونية المستقبلية</h2>
+                    <table class="pdf-table">
+                        <tr><td style="background:#e4f2e4;"><strong>الإجراءات المستقبلية</strong></td><td>${getFieldValue('futureLegalActions')}</td> </tr>
+                        <tr><td style="background:#e4f2e4;"><strong>التكاليف القانونية السنوية</strong></td><td>${getFieldValue('annualLegalCosts')} ${currencySymbols[selectedCurrency]}</td> </tr>
+                        <tr><td style="background:#e4f2e4;"><strong>ملاحظات قانونية إضافية</strong></td><td>${getFieldValue('legalNotes')}</td> </tr>
+                     </table>
+                `;
+                pdfWrapper.appendChild(regulationsPage);
+                
+                // صفحة الختام
+                const closingPage = document.createElement('div');
+                closingPage.style.pageBreakBefore = 'always';
+                closingPage.style.padding = '40px 20px';
+                closingPage.innerHTML = `
+                    <div class="pdf-footer">
+                        <div class="company">تكاليف - حلول أعمال ذكية</div>
+                        <div>القاهرة - مصر | +20 104 439 1177 | info@takalief.com</div>
+                        <hr style="width: 200px; margin: 20px auto;">
+                        <p>تم تعبئة هذا الاستبيان لتحديد المتطلبات القانونية والتراخيص للمشروع</p>
+                        <p>تاريخ الإصدار: ${new Date().toLocaleDateString('ar-EG')}</p>
+                        <p style="margin-top: 30px;">توقيع العميل: _________________________</p>
+                        <p>جميع الحقوق محفوظة © 2026</p>
+                    </div>
+                `;
+                pdfWrapper.appendChild(closingPage);
+                
+                pdfContainer.appendChild(pdfWrapper);
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                const canvas = await html2canvas(pdfContainer, { scale: 2, backgroundColor: '#ffffff' });
+                const { jsPDF } = window.jspdf;
+                const imgData = canvas.toDataURL('image/png');
+                const imgWidth = 210;
+                const pageHeight = 297;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                let heightLeft = imgHeight;
+                let position = 0;
+                
+                const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
+                heightLeft -= pageHeight;
+                
+                while (heightLeft > 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
+                    heightLeft -= pageHeight;
+                }
+                
+                pdf.save(`Legal_Requirements_${projectName.replace(/[^\u0600-\u06FFa-zA-Z0-9]/g, '_')}_${new Date().toISOString().slice(0,10)}.pdf`);
+                
+                pdfContainer.innerHTML = '';
+                pdfContainer.style.opacity = '0';
+                pdfContainer.style.position = 'fixed';
+                pdfContainer.style.top = '-99999px';
+                
+                exportBtn.innerHTML = originalText;
+                exportBtn.disabled = false;
+                alert('تم تصدير استبيان PDF بنجاح!');
+                
+            } catch (error) {
+                alert('حدث خطأ أثناء تصدير التقرير: ' + error.message);
+                const exportBtn = event.target;
+                exportBtn.innerHTML = '<i class="fas fa-file-pdf me-2"></i> تصدير التقرير (PDF)';
+                exportBtn.disabled = false;
+            }
+        }
+        
+        // تهيئة الصفحة
+        window.onload = function() {
+            updateCurrencySymbols();
+            refreshPreview();
+        };
+    </script>
+</body>
+</html>
